@@ -48,7 +48,9 @@ plugins/visual-director/skills/visual-director/docs/style_system.md
 plugins/visual-director/skills/visual-director/templates/image_prompt_template.md
 ```
 
-## 真实案例：一句选题生成一套专业图文
+## 真实案例
+
+### 案例 1：一句文旅选题生成小红书图文
 
 输入只有一句：
 
@@ -84,6 +86,35 @@ Skill 会自动判断：
 
 ```text
 plugins/visual-director/skills/visual-director/examples/example_output_yongzhou_liuzongyuan_plan.md
+```
+
+### 案例 2：一句防晒选题生成抖音竖版图文
+
+输入只有一句：
+
+```text
+盛夏高温防晒刚需
+```
+
+Skill 会自动判断：
+
+- 内容类型：教程型 + 清单型 + 痛点提醒型。
+- 平台画幅：抖音图文 1080x1920，9:16。
+- 推荐风格：封面用反差冲击封面风，内页用高级工具清单风。
+- 辅助风格：红绿对错对比风 + 课程讲义 / 高级黑板风。
+- 页面结构：封面、痛点、误区、选择方法、场景操作、随身清单、总结公式、评论引导。
+- 内容边界：不绑定具体产品，不做夸张医疗承诺，防晒建议采用常识化表达，并参考 FDA 和 AAD 的公开防晒说明。
+
+示例总览：
+
+<p align="center">
+  <img src="./plugins/visual-director/skills/visual-director/assets/examples/douyin-sunscreen-20260630/contact-sheet.png" alt="抖音盛夏防晒图文 8 页总览" width="100%" />
+</p>
+
+完整方案见：
+
+```text
+plugins/visual-director/skills/visual-director/examples/example_output_douyin_sunscreen_plan.md
 ```
 
 ## 适合场景
@@ -126,7 +157,22 @@ Skill 会先判断用户真正需要哪种交付：
 用 $visual-director，把这个主题同时适配成小红书 3:4 图文、抖音 9:16 视频封面、1:1 知识卡片。
 ```
 
-## Codex 安装
+## 安装与部署
+
+这个仓库按“开源分享 + 主流 AI Agent 工具可用”的方式组织：外层是 Codex plugin，内层是标准 skill 文件夹。对普通使用者来说，推荐按自己使用的工具选择一种安装方式。
+
+| 使用工具 | 推荐方式 | 适合谁 |
+| --- | --- | --- |
+| Codex | Codex plugin 安装 | 想直接在 Codex 里用 `$visual-director` 的用户 |
+| Claude Code | 复制到 `.claude/skills` | 想在 Claude Code 里调用这个 skill 的用户 |
+| 其他 Agent 工具 | 复制完整 `visual-director` skill 文件夹 | 支持本地 Agent Skill / 自定义指令目录的工具 |
+| 二次开发 | GitHub fork / clone | 想改风格、改模板、加案例的人 |
+
+重要说明：不要只复制 `SKILL.md`。这个 skill 依赖 `docs/`、`templates/`、`examples/`、`assets/` 等文件夹，只复制一个文件会导致风格库、提示词模板和案例丢失。
+
+下面命令使用 `rsync -a --delete`，意思是“完整同步文件夹，并删除旧版本残留文件”。如果你手动改过目标目录，请先备份再执行。
+
+### Codex 推荐安装
 
 推荐使用 Codex plugin 方式安装：
 
@@ -146,24 +192,24 @@ codex plugin add visual-director@visual-director-skill
 ```bash
 git clone https://github.com/ymh3753201/visual-director-skill.git
 mkdir -p ~/.agents/skills
-cp -R visual-director-skill/plugins/visual-director/skills/visual-director ~/.agents/skills/visual-director
+rsync -a --delete visual-director-skill/plugins/visual-director/skills/visual-director/ ~/.agents/skills/visual-director/
 ```
 
 旧版 Codex 如果仍使用 `~/.codex/skills`，可以复制到：
 
 ```bash
 mkdir -p ~/.codex/skills
-cp -R visual-director-skill/plugins/visual-director/skills/visual-director ~/.codex/skills/visual-director
+rsync -a --delete visual-director-skill/plugins/visual-director/skills/visual-director/ ~/.codex/skills/visual-director/
 ```
 
-## Claude Code 安装
+### Claude Code 安装
 
 用户级安装：
 
 ```bash
 git clone https://github.com/ymh3753201/visual-director-skill.git
 mkdir -p ~/.claude/skills
-cp -R visual-director-skill/plugins/visual-director/skills/visual-director ~/.claude/skills/visual-director
+rsync -a --delete visual-director-skill/plugins/visual-director/skills/visual-director/ ~/.claude/skills/visual-director/
 ```
 
 项目级安装：
@@ -171,13 +217,63 @@ cp -R visual-director-skill/plugins/visual-director/skills/visual-director ~/.cl
 ```bash
 git clone https://github.com/ymh3753201/visual-director-skill.git
 mkdir -p .claude/skills
-cp -R visual-director-skill/plugins/visual-director/skills/visual-director .claude/skills/visual-director
+rsync -a --delete visual-director-skill/plugins/visual-director/skills/visual-director/ .claude/skills/visual-director/
 ```
 
 安装后开启新会话，输入：
 
 ```text
 用 visual-director，帮我把这个主题做成 8 页小红书图文方案。先给方案摘要和待确认点，不要直接出图。
+```
+
+### 通用 Agent Skill 安装
+
+如果你使用的是其他支持“本地 skill / 自定义工具说明”的 AI Agent 工具，可以复制完整 skill 文件夹：
+
+```bash
+git clone https://github.com/ymh3753201/visual-director-skill.git
+mkdir -p ~/your-agent-skills/visual-director
+rsync -a --delete visual-director-skill/plugins/visual-director/skills/visual-director/ ~/your-agent-skills/visual-director/
+```
+
+复制后确认目标目录里至少包含：
+
+```text
+visual-director/
+├── SKILL.md
+├── docs/
+├── templates/
+├── examples/
+└── assets/
+```
+
+### 升级更新
+
+如果已经安装过，推荐先更新仓库，再重新复制完整 skill 文件夹：
+
+```bash
+cd visual-director-skill
+git pull
+rsync -a --delete plugins/visual-director/skills/visual-director/ ~/.agents/skills/visual-director/
+```
+
+更新后建议打开一个新的 Codex / Claude Code 会话，让工具重新读取 skill 内容。
+
+### 二次开发
+
+如果你要基于这个 skill 做自己的版本，建议 fork 本仓库后修改：
+
+- `SKILL.md`：主流程和触发规则。
+- `docs/style_system.md`：风格库、关键词匹配、平台判断。
+- `templates/image_prompt_template.md`：每套风格对应的图像提示词模板。
+- `examples/`：案例说明和示范输出。
+- `assets/examples/`：案例图片素材。
+
+修改后先跑本地校验，再提交到自己的 GitHub 仓库：
+
+```bash
+python3 /path/to/skill-creator/scripts/quick_validate.py plugins/visual-director/skills/visual-director
+python3 /path/to/plugin-creator/scripts/validate_plugin.py plugins/visual-director
 ```
 
 ## 仓库结构
