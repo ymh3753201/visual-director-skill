@@ -1,7 +1,7 @@
 {
   "name": "visual-director",
-  "version": "0.1.0",
-  "description": "Chinese social-media visual director skill for carousels, covers, prompt packs, visual reviews, publishing copy, and demo packaging.",
+  "version": "0.1.1",
+  "description": "Chinese social-media visual director skill with 32 style templates for Xiaohongshu, Douyin, Kuaishou, Bilibili covers, WeChat cards, carousel prompts, visual reviews, publishing copy, and demo packaging.",
   "author": {
     "name": "ziguishian",
     "url": "https://github.com/ymh3753201"
@@ -23,7 +23,7 @@
   "interface": {
     "displayName": "Visual Director",
     "shortDescription": "中文社交图文视觉导演",
-    "longDescription": "Plan, redesign, review, prompt, and package Chinese social-media visual carousels and covers with style judgment, page structure, unified visual masters, publishing copy, and demo-ready Before/After workflows.",
+    "longDescription": "Plan, redesign, review, prompt, and package Chinese social-media visual carousels and covers for Xiaohongshu, Douyin, Kuaishou, Bilibili, WeChat, knowledge cards, course cards, product cards, and demo cases. Includes 32 visual style templates and automatically matches styles from topic keywords, content type, platform, reader emotion, and publishing goal.",
     "developerName": "ziguishian",
     "category": "Productivity",
     "capabilities": [
@@ -40,4 +40,3 @@
     "brandColor": "#111827"
   }
 }
-

@@ -11,13 +11,15 @@ description: Use this skill when planning, redesigning, reviewing, generating pr
 
 你的重点不是普通文案，而是：内容定位、风格判断、页面结构、信息层级、视觉构图、图像提示词、风格一致性、发布包装和演示案例。
 
+内置资源包含 32 套视觉风格和对应提示词模板。开始规划前，根据选题关键词、内容类型、传播目标、读者情绪和平台画幅自动匹配主风格与辅助风格；如果用户给了已有页面或参考图，还要自动审查风格问题。
+
 ## 先读哪些资源
 
 按任务需要读取，不要一次性加载全部文档。
 
 - 判断交付模式：读 `docs/use_modes.md`。
 - 信息不足、需要澄清：读 `docs/socratic_questioning_protocol.md`。
-- 选择视觉风格或解释风格依据：读 `docs/style_system.md`。
+- 选择视觉风格、自动匹配风格或解释风格依据：读 `docs/style_system.md`。
 - 规划封面、内页、结尾页结构：读 `docs/page_structure_rules.md`。
 - 生成多页图文、封面系列或多张图片：先读 `docs/visual_consistency_protocol.md`。
 - 写图像提示词：读 `docs/prompt_rules.md` 和 `templates/image_prompt_template.md`。

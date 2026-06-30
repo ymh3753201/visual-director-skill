@@ -1,4 +1,4 @@
-# 31 种图像提示词模板
+# 32 种图像提示词模板
 
 使用方式：复制对应风格模板，把 `[主题]`、`[标题]`、`[页面任务]`、`[核心元素]` 替换为当前内容。默认建议后期添加中文文字；如果模型中文能力弱，请要求“只生成可排版背景和文字占位”。
 
@@ -414,4 +414,18 @@ Series visual master lock: create one page of the same Visual Director Skill hor
 
 生成一张 1920x1080px、strict 16:9 landscape 的横版社交图文页面，主题是「[主题]」，页面任务是「[页面任务]」。使用 16:9 横版演示页风：左侧 40% 放大标题和一句副标题，右侧 50% 放软件界面、流程图、产品图或案例对比作为主视觉；底部可放 2-3 个短标签或步骤卡。配色保持克制，标题高对比，正文只保留 1-3 个短模块。整体像高端课程插页 / B 站视频封面 / 产品演示页，不像普通 PPT。
 负面：竖图、方图、裁切、普通 PPT 感、密集 bullet、左右平均呆板分栏、文字太小、缺少主视觉、过度装饰。
+```
+
+## 32. 文化旅行 / 文学漫游风
+
+- 适合：城市文旅、历史人文、古文名篇、文学现场、博物馆、古城漫游、非遗文化、诗词路线。
+- 不适合：低价旅游团、景区硬广、纯门票攻略、强促销海报。
+- 视觉关键词：宣纸米白、淡墨、城市空镜、山水现场、古籍注释、地点标签、路线细线、低饱和朱砂。
+- 版式结构：顶部大标题 + 中部场景主视觉 + 底部地点 / 原文 / 路线卡片，留白充足，像文化旅行杂志。
+
+```text
+Series visual master lock: create one page of the same Xiaohongshu carousel series, 1080x1440px, strict 3:4 vertical portrait canvas, no square, no landscape, no crop, no extra border. Keep identical canvas ratio, identical safe margins, identical typography system, identical page-number position, identical color tokens, identical card radius, identical line weight, and identical icon style across all pages. Use a 12-column grid and 8px spacing system. Keep text-safe zones clean and high contrast. This page belongs to the same visual series as the other pages; only the main visual and information structure may change.
+
+生成一张 1080x1440px、strict 3:4 vertical portrait 的中文社交图文页面，主题是「[主题]」，页面任务是「[页面任务]」。使用文化旅行 / 文学漫游风：背景为宣纸米白或低饱和雾色，主视觉是与主题相关的城市街巷、山水空镜、古建屋檐、碑刻、溪流、博物馆展陈或文学现场；顶部保留大标题安全区，中部用一张有现场感的主视觉，底部使用地点标签、原文短句、路线卡片或注释卡片增强收藏价值。配色为宣纸米白、墨黑、石灰、溪水雾绿，少量低饱和朱砂用于印章、页码或关键词。整体像一本安静克制的城市文化杂志，有文学感和真实旅行现场感，不像景区宣传册。不要生成真实中文正文，只保留清晰文字占位区。
+负面：廉价国风海报、景区宣传册、金色大字、浓滤镜古风、游客照堆叠、卡通古人、文字过密、二维码促销感、PPT 列表、方图、横图、裁切、不同页面版式漂移。
 ```
