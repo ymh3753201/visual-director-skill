@@ -1,0 +1,43 @@
+{
+  "name": "visual-director",
+  "version": "0.1.0",
+  "description": "Chinese social-media visual director skill for carousels, covers, prompt packs, visual reviews, publishing copy, and demo packaging.",
+  "author": {
+    "name": "ziguishian",
+    "url": "https://github.com/ymh3753201"
+  },
+  "homepage": "https://github.com/ymh3753201/visual-director-skill",
+  "repository": "https://github.com/ymh3753201/visual-director-skill",
+  "license": "MIT",
+  "keywords": [
+    "codex",
+    "claude-code",
+    "skill",
+    "visual-director",
+    "xiaohongshu",
+    "social-media",
+    "carousel",
+    "prompt-engineering"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Visual Director",
+    "shortDescription": "中文社交图文视觉导演",
+    "longDescription": "Plan, redesign, review, prompt, and package Chinese social-media visual carousels and covers with style judgment, page structure, unified visual masters, publishing copy, and demo-ready Before/After workflows.",
+    "developerName": "ziguishian",
+    "category": "Productivity",
+    "capabilities": [
+      "Planning",
+      "Writing",
+      "Design"
+    ],
+    "websiteURL": "https://github.com/ymh3753201/visual-director-skill",
+    "defaultPrompt": [
+      "用 $visual-director 规划一套小红书图文。",
+      "用 $visual-director 输出图像提示词包。",
+      "用 $visual-director 做一个 Before/After 演示案例。"
+    ],
+    "brandColor": "#111827"
+  }
+}
+

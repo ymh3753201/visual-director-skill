@@ -1,0 +1,7 @@
+interface:
+  display_name: "Visual Director Skill"
+  short_description: "中文社交图文视觉导演"
+  brand_color: "#111827"
+  default_prompt: "Use $visual-director to turn this topic into a high-end social-media carousel with style judgment, page planning, reusable image prompts, publishing copy, and optional demo packaging."
+policy:
+  allow_implicit_invocation: true
