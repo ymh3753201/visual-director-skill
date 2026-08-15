@@ -1,3 +1,5 @@
+
+
 # Visual Director Skill
 
 中文社交图文视觉导演 Skill。它帮助 Codex 或 Claude Code 把一个选题、一段草稿、一张截图、一个产品图、PPT 内容或已有页面，变成可发布、可复用、可演示的专业图文方案。
@@ -254,6 +256,7 @@ visual-director/
 ```bash
 cd visual-director-skill
 git pull
+# 根据安装时选择的目标路径替换 ~/.agents/skills/ 或 ~/.claude/skills/
 rsync -a --delete plugins/visual-director/skills/visual-director/ ~/.agents/skills/visual-director/
 ```
 
